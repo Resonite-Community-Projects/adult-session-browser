@@ -11,6 +11,7 @@ This directory replaces `php/index.php` + Memcached with a **Cloudflare Worker**
   - `POST` accepts `application/x-www-form-urlencoded`, `text/plain` (query-string formatted), or `multipart/form-data`, and responds with `text/plain`.
 - **5-minute server-side expiration**: Each `POST` sets an expiration timestamp 5 minutes (`300,000 ms`) in the future. Expired sessions are pruned on `GET` and cleaned up automatically via Durable Object `alarm()` even if no clients are polling.
 
+
 ## Setup & Deploy
 
 1. Install dependencies from `cloudflare/`:
