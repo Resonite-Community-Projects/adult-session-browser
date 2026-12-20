@@ -11,7 +11,6 @@ This directory replaces `php/index.php` + Memcached with a **Cloudflare Worker**
   - `POST` accepts `application/x-www-form-urlencoded`, `text/plain` (query-string formatted), or `multipart/form-data`, and responds with `text/plain`.
 - **5-minute server-side expiration**: Each `POST` sets an expiration timestamp 5 minutes (`300,000 ms`) in the future. Expired sessions are pruned on `GET` and cleaned up automatically via Durable Object `alarm()` even if no clients are polling.
 
-
 ## Setup & Deploy
 
 1. Install dependencies from `cloudflare/`:
@@ -38,6 +37,19 @@ npm run dev
 ```bash
 npm run deploy
 ```
+
+### Deploying via Cloudflare Git Integration (Workers Builds)
+
+If you connect this repository to Cloudflare Workers via Git, Cloudflare runs `wrangler deploy` from the repository root (`/`) by default, which will fail with:
+
+`[ERROR] Could not detect a directory containing static files (e.g. html, css and js) for the project`
+
+To fix this in your Worker's **Settings → Build**:
+- **Root directory**: `cloudflare`
+- **Build command**: `npm install`
+- **Deploy command**: `npx wrangler deploy`
+
+Also make sure you created a **Worker** (not a **Pages** static site), and add `ALLOWED_KEYS` under **Settings → Variables and Secrets**.
 
 ## Quick Verification (`curl`)
 
