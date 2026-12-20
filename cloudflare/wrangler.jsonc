@@ -21,5 +21,11 @@
     // Comma-separated list of authorized POST keys.
     // For production, override with: npx wrangler secret put ALLOWED_KEYS
     "ALLOWED_KEYS": "KEY1,KEY2,KEY3"
+  },
+  "observability": {
+    "logs": {
+      "enabled": false,
+      "invocation_logs": true
+    }
   }
 }
