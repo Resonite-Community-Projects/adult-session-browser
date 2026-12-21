@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 
 export interface Env {
   SESSION_STORE: DurableObjectNamespace<SessionStore>;
+  FREE_USER_RATE_LIMITER: RateLimit;
   ALLOWED_KEYS?: string;
 }
 
@@ -153,6 +154,12 @@ export class SessionStore extends DurableObject<Env> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const clientIp = request.headers.get("cf-connecting-ip") ?? "unknown";
+    const { success } = await env.FREE_USER_RATE_LIMITER.limit({ key: clientIp });
+    if (!success) {
+      return new Response("Too Many Requests", { status: 429, headers: TEXT_HEADERS });
+    }
+
     if (request.method === "POST") {
       const fields = await parsePostFields(request);
 

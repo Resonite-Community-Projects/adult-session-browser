@@ -17,11 +17,7 @@
       "new_sqlite_classes": ["SessionStore"]
     }
   ],
-  "vars": {
-    // Comma-separated list of authorized POST keys.
-    // For production, override with: npx wrangler secret put ALLOWED_KEYS
-    "vars": {}
-  },
+  // Set ALLOWED_KEYS via `npx wrangler secret put ALLOWED_KEYS` or in Dashboard Variables & Secrets.
   "observability": {
     "enabled": false,
     "head_sampling_rate": 1,
